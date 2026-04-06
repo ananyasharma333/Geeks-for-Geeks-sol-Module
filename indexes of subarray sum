@@ -1,0 +1,31 @@
+import java.util.*;
+
+class Solution {
+    static ArrayList<Integer> subarraySum(int[] arr, int target) {
+        
+        int n = arr.length;
+        int left = 0;
+        int sum = 0;
+        
+        for(int right = 0; right < n; right++) {
+            
+            sum += arr[right];
+            
+            while(sum > target && left < right) {
+                sum -= arr[left];
+                left++;
+            }
+            
+            if(sum == target) {
+                ArrayList<Integer> ans = new ArrayList<>();
+                ans.add(left + 1);   // 1-based index
+                ans.add(right + 1);
+                return ans;
+            }
+        }
+        
+        ArrayList<Integer> ans = new ArrayList<>();
+        ans.add(-1);
+        return ans;
+    }
+}
